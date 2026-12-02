@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Ladder Tower — 单词梯子爬塔</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">&#x1F5FC;</div>
+    <div>
+      <h1>Word Ladder Tower</h1>
+      <p class="subtitle">单词梯子爬塔 · 一次改一个字母，一路爬到塔顶</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="btn-howto" class="btn btn-ghost" type="button">玩法说明</button>
+    <button id="btn-sound" class="btn btn-ghost" type="button" aria-pressed="false">音效：关</button>
+  </div>
+</header>
+
+<nav class="modebar" aria-label="模式">
+  <button id="tab-daily" class="mode-tab active" type="button">每日之塔</button>
+  <button id="tab-endless" class="mode-tab" type="button">无尽攀爬</button>
+  <span id="mode-note" class="mode-note"></span>
+</nav>
+
+<main class="layout">
+  <aside class="tower-rail" aria-label="塔层进度">
+    <h2>塔层</h2>
+    <ol id="tower-list" class="tower-list"></ol>
+    <div class="tower-foot">
+      <div>连对 <strong id="stat-streak">0</strong></div>
+      <div>已爬 <strong id="stat-floors">0</strong> 层</div>
+      <div>总用时 <strong id="stat-time">0:00</strong></div>
+    </div>
+  </aside>
+
+  <section class="board" aria-label="游戏区">
+    <div class="floor-head">
+      <div>
+        <span id="floor-label" class="floor-label">第 1 层</span>
+        <span id="floor-words" class="floor-words"></span>
+      </div>
+      <div class="floor-meta">
+        <span>最优 <strong id="meta-par">–</strong> 步</span>
+        <span>已走 <strong id="meta-steps">0</strong> 步</span>
+        <span>提示 <strong id="meta-hints">3</strong> 次</span>
+      </div>
+    </div>
+
+    <p class="twist-line" id="twist-line"></p>
+
+    <div id="ladder" class="ladder" aria-live="polite"></div>
+
+    <div id="feedback" class="feedback" role="status">输入一个单词，每次只改一个字母。</div>
+
+    <div class="input-row">
+      <div id="current-word" class="current-word" aria-label="当前词"></div>
+      <button id="btn-submit" class="btn btn-primary" type="button">爬一步 ↵</button>
+    </div>
+
+    <div class="action-row">
+      <button id="btn-hint" class="btn" type="button">提示 💡</button>
+      <button id="btn-undo" class="btn" type="button">悔棋 ↩</button>
+      <button id="btn-restart" class="btn" type="button">重开本层 ⟳</button>
+      <button id="btn-share" class="btn" type="button">复制战绩 📋</button>
+    </div>
+
+    <div id="keyboard" class="keyboard" aria-label="虚拟键盘"></div>
+    <p class="kbd-hint">键盘直接输入也行：字母键入词，退格删除，回车提交。</p>
+  </section>
+</main>
+
+<div id="howto" class="overlay" hidden>
+  <div class="panel" role="dialog" aria-label="玩法说明">
+    <h2>怎么玩 · How to play</h2>
+    <ol class="howto-list">
+      <li><strong>单词梯子：</strong>从起点词爬到目标词，每一步只改<strong>一个字母</strong>，且每一步都必须是词库里的真词。</li>
+      <li><strong>连锁爬塔：</strong>每层的目标词，就是下一层的起点词——一口气爬上 10 层塔顶。</li>
+      <li><strong>锁定字母：</strong>每层随机锁住一个字母位置（带 🔒），本层不许改它，路线得绕着走。</li>
+      <li><strong>词越爬越长：</strong>前 5 层是 4 字母词，后 5 层变成 5 字母词，越往上越难。</li>
+      <li><strong>星级：</strong>用最优步数（par）通关得 3 星，多 1 步 2 星，再多 1 星。提示会告诉你最优下一步，但算在步数里。</li>
+      <li><strong>模式：</strong>每日之塔每天同一座塔，全服同题；无尽攀爬随机出题，看看你能爬多高。</li>
+    </ol>
+    <p class="howto-example">例子：COLD → CORD → CARD → WARD → WARM（每次只改一个字母）</p>
+    <p class="howto-controls">操作：键盘输入 / 点屏幕键盘；回车提交，退格删除；按钮可提示、悔棋、重开。</p>
+    <button id="btn-howto-close" class="btn btn-primary" type="button">开始爬塔</button>
+  </div>
+</div>
+
+<div id="endpanel" class="overlay" hidden>
+  <div class="panel" role="dialog" aria-label="结算">
+    <h2 id="end-title">通关！</h2>
+    <p id="end-stars" class="end-stars"></p>
+    <p id="end-detail" class="end-detail"></p>
+    <pre id="end-share" class="end-share"></pre>
+    <div class="panel-actions">
+      <button id="btn-copy-share" class="btn btn-primary" type="button">复制战绩</button>
+      <button id="btn-next" class="btn" type="button">下一层 →</button>
+      <button id="btn-end-close" class="btn btn-ghost" type="button">继续看看</button>
+    </div>
+  </div>
+</div>
+
+<script src="words.js"></script>
+<script src="ladder.js"></script>
+<script src="ui.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
